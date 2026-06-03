@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyber Awareness Quiz | TechGuard Africa</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#071120;
+    color:white;
+    line-height:1.7;
+    margin-left: 250px;
+    padding: 20px
+}
+
+
+/* SIDEBAR */
+
+.sidebar{
+    width:260px;
+    background:#0c182b;
+    padding:30px 20px;
+    padding-right: 50px;
+    position:fixed;
+    top:0;
+    left:0;
+    height:100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    border-right:1px solid rgba(255,255,255,0.08);
+}
+.sidebar::-webkit-scrollbar{
+    width: 0px;
+    background: transparent;
+}
+
+
+.logo{
+    margin-bottom:40px;
+    text-align:center;
+}
+
+.logo h1{
+    color:#00e5ff;
+    font-size:28px;
+}
+
+.logo p{
+    color:#aaa;
+    font-size:13px;
+    margin-top:5px;
+}
+
+.menu{
+    list-style:none;
+}
+
+.menu li{
+    margin-bottom:15px;
+}
+
+.menu a{
+    display:block;
+    padding:14px 18px;
+    border-radius:12px;
+    text-decoration:none;
+    color:#ddd;
+    transition:0.3s;
+    background:#132238;
+}
+
+.menu a:hover{
+    background:#00e5ff;
+    color:#071120;
+    transform:translateX(5px);
+}
+
+
+/* HEADER */
+
+/* header{
+    background:#081523;
+    padding:20px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.logo{
+    color:#00e5ff;
+    font-size:28px;
+    font-weight:700;
+}
+
+.back-btn{
+    text-decoration:none;
+    background:#00e5ff;
+    color:#071120;
+    padding:12px 22px;
+    border-radius:50px;
+    font-weight:600;
+} */
+
+/* TOP BAR */
+
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:20px;
+    margin-bottom:40px;
+    
+}
+
+.welcome h2{
+    font-size:32px;
+    margin-bottom:10px;
+}
+
+.welcome span{
+    color:#00e5ff;
+}
+
+.welcome p{
+    color:#bbb;
+}
+
+.profile-box{
+    background:#132238;
+    padding:12px 20px;
+    border-radius:50px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.profile-circle{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    background:#00e5ff;
+    color:#071120;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-weight:700;
+}
+
+
+/* HERO */
+
+.hero{
+    text-align:center;
+    padding:70px 20px;
+    background:
+    linear-gradient(rgba(0,0,0,.75), rgba(0,0,0,.75)),
+    url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop')
+    center/cover;
+}
+
+.hero h1{
+    font-size:50px;
+    color:#00e5ff;
+    margin-bottom:15px;
+}
+
+.hero p{
+    max-width:700px;
+    margin:auto;
+    color:#ddd;
+}
+
+/* QUIZ */
+
+.quiz-container{
+    max-width:900px;
+    margin:60px auto;
+    padding:0 20px;
+}
+
+.quiz-card{
+    background:#0f1f35;
+    padding:30px;
+    border-radius:20px;
+    margin-bottom:25px;
+    border:1px solid rgba(255,255,255,.08);
+}
+
+.quiz-card h3{
+    color:#00e5ff;
+    margin-bottom:20px;
+}
+
+.option{
+    margin-bottom:12px;
+    padding:15px;
+    background:#132238;
+    border-radius:12px;
+    transition:.3s;
+}
+
+.option:hover{
+    background:#1b3352;
+}
+
+.option input{
+    margin-right:10px;
+}
+
+/* SCORE BOX */
+
+.score-box{
+    background:linear-gradient(135deg,#00e5ff,#1e88e5);
+    color:#071120;
+    padding:35px;
+    border-radius:20px;
+    text-align:center;
+    margin-top:30px;
+}
+
+.score-box h2{
+    margin-bottom:15px;
+}
+
+.submit-btn{
+    margin-top:25px;
+    border:none;
+    background:#071120;
+    color:white;
+    padding:15px 30px;
+    border-radius:50px;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+/* CERTIFICATE */
+
+.certificate{
+    margin-top:40px;
+    background:#132238;
+    padding:30px;
+    border-radius:20px;
+    border-left:5px solid #00e5ff;
+}
+
+.certificate h2{
+    color:#00e5ff;
+    margin-bottom:15px;
+}
+
+/* FOOTER */
+
+footer{
+    background:#081523;
+    text-align:center;
+    padding:25px;
+    color:#aaa;
+    margin-top:50px;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+    .hero h1{
+        font-size:36px;
+    }
+
+    header{
+        flex-direction:column;
+        gap:15px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+    <div class="logo">
+        <h1>TechShield Igala</h1>
+        <p>Cyber Awareness Platform</p>
+    </div>
+
+    <ul class="menu">
+        <li><a href="user-dashboard.html">Dashboard</a></li>
+        <li><a href="fraud-awareness.html">Fraud Awareness</a></li>
+        <li><a href="scam-checker.html">Scam Checker</a></li>
+        <li><a href="cyber-tips.html">Cyber Tips</a></li>
+        <li><a href="learning-hub.html">Learning Hub</a></li>
+        <li><a href="quiz.html">Quiz</a></li>
+        <li><a href="resources.html">Resources</a></li>
+        <li><a href="notifications.html">Notifications</a></li>
+        <li><a href="report-scam.html">Report Scam</a></li>
+         <li><a href="user-profile.html">User Profile</a></li>
+        <li><a href="settings.html">Settings</a></li>
+        <li><a href="#">Logout</a></li>
+    </ul>
+
+</div>
+
+
+
+
+<header>
+
+    <!-- <div class="logo">
+        TechShield 
+    </div>
+
+    <a href="learning-hub.html" class="back-btn">
+        Learning Hub
+    </a> -->
+    <!-- TOPBAR -->
+
+    <div class="topbar">
+
+        <div class="welcome">
+            <h2>Welcome Back, <span>Michael</span></h2>
+            <p>
+                Continue building digital awareness and staying protected online.
+            </p>
+        </div>
+
+        <div class="profile-box">
+
+            <div class="profile-circle">
+                M
+            </div>
+
+            <div>
+                <h4>Michael J.</h4>
+                <small style="color:#aaa;">User Account</small>
+            </div>
+
+        </div>
+
+    </div>
+
+
+</header>
+
+<section class="hero">
+
+    <h1>Cyber Awareness Quiz</h1>
+
+    <p>
+        Test your knowledge of cybersecurity, fraud prevention,
+        digital literacy, and safe online behavior.
+    </p>
+
+</section>
+
+<div class="quiz-container">
+
+    <!-- QUESTION 1 -->
+
+    <div class="quiz-card">
+
+        <h3>1. What is phishing?</h3>
+
+        <div class="option">
+            <input type="radio" name="q1">
+            A fake email or website used to steal information
+        </div>
+
+        <div class="option">
+            <input type="radio" name="q1">
+            A computer game
+        </div>
+
+        <div class="option">
+            <input type="radio" name="q1">
+            A secure login method
+        </div>
+
+        <div class="option">
+            <input type="radio" name="q1">
+            A type of antivirus
+        </div>
+
+    </div>
+
+    <!-- QUESTION 2 -->
+
+    <div class="quiz-card">
+
+        <h3>2. Which password is the strongest?</h3>
+
+        <div class="option">
+            <input type="radio" name="q2">
+            123456
+        </div>
+
+        <div class="option">
+            <input type="radio" name="q2">
+            password123
+        </div>
+
+        <div class="option">
+            <input type="radio" name="q2">
+            Michael
+        </div>
+
+        <div class="option">
+            <input type="radio" name="q2">
+            M!ch@el#2026$Safe
+        </div>
+
+    </div>
+
+    <!-- QUESTION 3 -->
+
+    <div class="quiz-card">
+
+        <h3>3. What should you do when receiving a suspicious link?</h3>
+
+        <div class="option">
+            <input type="radio" name="q3">
+            Click immediately
+        </div>
+
+        <div class="option">
+            <input type="radio" name="q3">
+            Share it with friends
+        </div>
+
+        <div class="option">
+            <input type="radio" name="q3">
+            Verify the source before opening
+        </div>
+
+        <div class="option">
+            <input type="radio" name="q3">
+            Enter your password first
+        </div>
+
+    </div>
+
+    <!-- QUESTION 4 -->
+
+    <div class="quiz-card">
+
+        <h3>4. What is Two-Factor Authentication (2FA)?</h3>
+
+        <div class="option">
+            <input type="radio" name="q4">
+            Using two computers
+        </div>
+
+        <div class="option">
+            <input type="radio" name="q4">
+            A second verification step during login
+        </div>
+
+        <div class="option">
+            <input type="radio" name="q4">
+            Having two passwords
+        </div>
+
+        <div class="option">
+            <input type="radio" name="q4">
+            Owning two email accounts
+        </div>
+
+    </div>
+
+    <!-- QUESTION 5 -->
+
+    <div class="quiz-card">
+
+        <h3>5. Which is a common scam warning sign?</h3>
+
+        <div class="option">
+            <input type="radio" name="q5">
+            Pressure to act immediately
+        </div>
+
+        <div class="option">
+            <input type="radio" name="q5">
+            Verified official communication
+        </div>
+
+        <div class="option">
+            <input type="radio" name="q5">
+            Secure government website
+        </div>
+
+        <div class="option">
+            <input type="radio" name="q5">
+            Password manager notification
+        </div>
+
+    </div>
+
+    <!-- SCORE BOX -->
+
+    <div class="score-box">
+
+        <h2>Your Cyber Awareness Score</h2>
+
+        <p>
+            Complete the quiz and calculate your score using
+            JavaScript in future project versions.
+        </p>
+
+        <button class="submit-btn">
+            Submit Quiz
+        </button>
+
+    </div>
+
+    <!-- CERTIFICATE -->
+
+    <div class="certificate">
+
+        <h2>🏆 Awareness Certificate</h2>
+
+        <p>
+            Learners who complete cybersecurity awareness
+            training and quizzes can qualify for a Digital
+            Awareness Certificate issued by TechGuard Africa.
+        </p>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 TechShield Igala | Learn • Protect • Empower
+</footer>
+
+</body>
+</html>

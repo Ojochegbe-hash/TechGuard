@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campaigns & Events | TechGuard Africa Admin</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#071120;
+    color:#fff;
+    line-height:1.6;
+    margin-left: 250px;
+    padding: 20px
+}
+/* SIDEBAR */
+
+.sidebar{
+    width:270px;
+    background:#081523;
+    height:100vh;
+    position:fixed;
+    left:0;
+    top:0;
+    padding:30px 20px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    border-right:1px solid rgba(255,255,255,0.08);
+}
+.sidebar::-webkit-scrollbar{
+    width: 0px;
+    background: transparent;
+}
+
+
+.logo{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.logo h1{
+    color:#00e5ff;
+    font-size:30px;
+}
+
+.logo p{
+    color:#999;
+    font-size:13px;
+    margin-top:5px;
+}
+
+.admin-badge{
+    width:85px;
+    height:85px;
+    margin:0 auto 20px;
+    background:#00e5ff;
+    color:#071120;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:36px;
+    font-weight:700;
+}
+
+.menu{
+    list-style:none;
+}
+
+.menu li{
+    margin-bottom:15px;
+}
+
+.menu a{
+    display:block;
+    padding:14px 18px;
+    border-radius:12px;
+    text-decoration:none;
+    color:#ddd;
+    background:#132238;
+    transition:0.3s;
+}
+
+.menu a:hover{
+    background:#00e5ff;
+    color:#071120;
+    transform:translateX(5px);
+}
+
+
+/* HEADER */
+
+/* header{
+    background:#081523;
+    padding:20px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.logo{
+    color:#00e5ff;
+    font-size:28px;
+    font-weight:700;
+}
+
+.back-btn{
+    text-decoration:none;
+    background:#00e5ff;
+    color:#071120;
+    padding:12px 22px;
+    border-radius:50px;
+    font-weight:600;
+} */
+
+/* TOP BAR */
+
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:20px;
+    margin-bottom:40px;
+}
+
+.topbar h2{
+    font-size:32px;
+}
+
+.topbar span{
+    color:#00e5ff;
+}
+
+.topbar p{
+    color:#bbb;
+    margin-top:10px;
+}
+
+.admin-profile{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    background:#132238;
+    padding:12px 20px;
+    border-radius:50px;
+}
+
+.admin-avatar{
+    width:50px;
+    height:50px;
+    border-radius:50%;
+    background:#00e5ff;
+    color:#071120;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-weight:700;
+    font-size:20px;
+}
+
+
+/* HERO */
+
+.hero{
+    text-align:center;
+    padding:80px 20px;
+    background:linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.75)),
+    url('https://images.unsplash.com/photo-1511578314322-379afb476865?q=80&w=1200&auto=format&fit=crop')
+    center/cover;
+}
+
+.hero h1{
+    color:#00e5ff;
+    font-size:52px;
+    margin-bottom:15px;
+}
+
+.hero p{
+    max-width:800px;
+    margin:auto;
+    color:#ddd;
+}
+
+/* CONTAINER */
+
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:50px auto;
+}
+
+/* STATS */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+    margin-bottom:40px;
+}
+
+.stat-card{
+    background:#0f1f35;
+    padding:25px;
+    border-radius:20px;
+    text-align:center;
+}
+
+.stat-card h2{
+    color:#00e5ff;
+    font-size:38px;
+}
+
+.stat-card p{
+    color:#bbb;
+}
+
+/* ACTION BAR */
+
+.action-bar{
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-bottom:35px;
+}
+
+.action-bar input,
+.action-bar select{
+    flex:1;
+    min-width:220px;
+    padding:14px;
+    background:#132238;
+    border:none;
+    border-radius:10px;
+    color:white;
+}
+
+.action-bar button{
+    background:#00e5ff;
+    color:#071120;
+    border:none;
+    padding:14px 24px;
+    border-radius:10px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+/* EVENT CARDS */
+
+.section-title{
+    color:#00e5ff;
+    margin-bottom:20px;
+    font-size:28px;
+}
+
+.events-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:25px;
+}
+
+.event-card{
+    background:#0f1f35;
+    border-radius:20px;
+    overflow:hidden;
+    transition:.3s;
+}
+
+.event-card:hover{
+    transform:translateY(-6px);
+}
+
+.event-image{
+    height:180px;
+    background:#132238;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:60px;
+}
+
+.event-content{
+    padding:25px;
+}
+
+.event-content h3{
+    color:#00e5ff;
+    margin-bottom:10px;
+}
+
+.event-content p{
+    color:#ccc;
+    margin-bottom:15px;
+}
+
+.event-info{
+    margin-bottom:15px;
+}
+
+.event-info span{
+    display:block;
+    color:#aaa;
+    margin-bottom:5px;
+}
+
+.status{
+    display:inline-block;
+    padding:6px 14px;
+    border-radius:20px;
+    font-size:13px;
+    font-weight:600;
+    margin-bottom:15px;
+}
+
+.active{
+    background:#00e676;
+    color:#071120;
+}
+
+.upcoming{
+    background:#ffb300;
+    color:#071120;
+}
+
+.completed{
+    background:#ff4d4d;
+    color:white;
+}
+
+.card-actions{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.card-actions button{
+    border:none;
+    padding:10px 16px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.view-btn{
+    background:#00e5ff;
+    color:#071120;
+}
+
+.edit-btn{
+    background:#ffb300;
+    color:#071120;
+}
+
+.delete-btn{
+    background:#ff4d4d;
+    color:white;
+}
+
+/* CAMPAIGN SUMMARY */
+
+.summary{
+    margin-top:50px;
+    background:#0f1f35;
+    padding:30px;
+    border-radius:20px;
+}
+
+.summary h2{
+    color:#00e5ff;
+    margin-bottom:20px;
+}
+
+.summary-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.summary-card{
+    background:#132238;
+    padding:20px;
+    border-radius:15px;
+}
+
+.summary-card h3{
+    color:#00e5ff;
+    margin-bottom:10px;
+}
+
+/* FOOTER */
+
+footer{
+    background:#081523;
+    text-align:center;
+    padding:20px;
+    color:#aaa;
+    margin-top:50px;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+    header{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    .hero h1{
+        font-size:38px;
+    }
+
+}
+
+</style>
+</head>
+<body>
+
+    <!-- SIDEBAR -->
+
+<div class="sidebar">
+
+    <div class="admin-badge">
+        A
+    </div>
+
+    <div class="logo">
+        <h1>TechShield Igala</h1>
+        <p>Admin Control Center</p>
+    </div>
+
+    <ul class="menu">
+        <li><a href="../admin-dashboard.html">Dashboard</a></li>
+        <li><a href="manage-users.html">Manage Users</a></li>
+        <li><a href="fraud-report.html">Fraud Reports</a></li>
+        <li><a href="awareness-post.html">Awareness Posts</a></li>
+        <li><a href="campaign-event.html">Campaign Events</a></li>
+        <li><a href="coureses.html">Training Programs</a></li>
+        <li><a href="#">Analytics</a></li>
+        <li><a href="notification.html">Notifications</a></li>
+        <li><a href="admin-profile.html">Admin Profile</a></li>
+        <li><a href="system-setting.html">Admin Settings</a></li>
+        <li><a href="#">Logout</a></li>
+    </ul>
+
+</div>
+
+
+<header>
+
+    <!-- <div class="logo">
+        TechShield Igala Admin
+    </div>
+
+    <a href="../admin-dashboard.html" class="back-btn">
+        Admin Dashboard
+    </a> -->
+
+     <!-- TOPBAR -->
+
+    <div class="topbar">
+
+        <div>
+            <h2>Welcome Admin, <span>Michael</span></h2>
+
+            <p>
+                Monitor platform activities, fraud awareness campaigns,
+                and user engagement analytics.
+            </p>
+        </div>
+
+        <div class="admin-profile">
+
+            <div class="admin-avatar">
+                M
+            </div>
+
+            <div>
+                <h4>Michael J.</h4>
+                <small style="color:#aaa;">Super Administrator</small>
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+<section class="hero">
+
+    <h1>Campaigns & Events Management</h1>
+
+    <p>
+        Organize, monitor, and manage awareness campaigns, workshops,
+        seminars, webinars, and community outreach programs.
+    </p>
+
+</section>
+
+<div class="container">
+
+    <!-- STATS -->
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <h2>12</h2>
+            <p>Total Campaigns</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>8</h2>
+            <p>Active Events</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>50+</h2>
+            <p>Participants Reached</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>92%</h2>
+            <p>Engagement Rate</p>
+        </div>
+
+    </div>
+
+    <!-- ACTION BAR -->
+
+    <div class="action-bar">
+
+        <input type="text" placeholder="Search Campaigns or Events">
+
+        <select>
+            <option>All Categories</option>
+            <option>Cybersecurity</option>
+            <option>Fraud Awareness</option>
+            <option>Youth Empowerment</option>
+            <option>Digital Literacy</option>
+        </select>
+
+        <button>Create Campaign</button>
+
+    </div>
+
+    <!-- EVENTS -->
+
+    <h2 class="section-title">Campaign Events</h2>
+
+    <div class="events-grid">
+
+        <div class="event-card">
+
+            <div class="event-image">🎤</div>
+
+            <div class="event-content">
+
+                <span class="status active">Active</span>
+
+                <h3>Cyber Awareness Webinar</h3>
+
+                <p>
+                    Online training session focused on phishing,
+                    password security, and scam prevention.
+                </p>
+
+                <div class="event-info">
+                    <span>📅 20 June 2026</span>
+                    <span>📍 Virtual Event</span>
+                    <span>👥 500 Participants</span>
+                </div>
+
+                <div class="card-actions">
+                    <button class="view-btn">View</button>
+                    <button class="edit-btn">Edit</button>
+                    <button class="delete-btn">Delete</button>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="event-card">
+
+            <div class="event-image">🏫</div>
+
+            <div class="event-content">
+
+                <span class="status upcoming">Upcoming</span>
+
+                <h3>School Outreach Program</h3>
+
+                <p>
+                    Cyber safety awareness campaign targeted
+                    at secondary school students.
+                </p>
+
+                <div class="event-info">
+                    <span>📅 05 July 2026</span>
+                    <span>📍 Kano State</span>
+                    <span>👥 1,000 Students</span>
+                </div>
+
+                <div class="card-actions">
+                    <button class="view-btn">View</button>
+                    <button class="edit-btn">Edit</button>
+                    <button class="delete-btn">Delete</button>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="event-card">
+
+            <div class="event-image">🛡️</div>
+
+            <div class="event-content">
+
+                <span class="status completed">Completed</span>
+
+                <h3>Fraud Prevention Summit</h3>
+
+                <p>
+                    Community event discussing digital fraud trends
+                    and prevention strategies.
+                </p>
+
+                <div class="event-info">
+                    <span>📅 15 May 2026</span>
+                    <span>📍 Abuja</span>
+                    <span>👥 800 Attendees</span>
+                </div>
+
+                <div class="card-actions">
+                    <button class="view-btn">View</button>
+                    <button class="edit-btn">Report</button>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- SUMMARY -->
+
+    <div class="summary">
+
+        <h2>Campaign Performance Overview</h2>
+
+        <div class="summary-grid">
+
+            <div class="summary-card">
+                <h3>Awareness Reach</h3>
+                <p>
+                    Measure the number of individuals reached through
+                    campaigns and community engagement activities.
+                </p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Event Participation</h3>
+                <p>
+                    Monitor registrations, attendance rates,
+                    and participant feedback.
+                </p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Impact Assessment</h3>
+                <p>
+                    Evaluate how campaigns improve fraud awareness,
+                    resilience, and digital literacy.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 TechGuard Africa Admin | Campaign & Event Management System
+</footer>
+
+</body>
+</html>

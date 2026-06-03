@@ -16,6 +16,9 @@ img{
 .section{
     padding: 100px 10%;
 }
+.home-adminlogin{
+    text-align: left;
+}
 .section-title{
     text-align:center;
     margin-bottom:60px;
@@ -262,4 +265,67 @@ footer{
     .section{
         padding: 80px 7%; 
     }
+}
+
+
+@media(max-width:900px){
+
+    .navbar{
+        flex-direction:column;
+        gap:20px;
+    }
+
+    .auth-buttons{
+        width:100%;
+        justify-content:center;
+    }
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.auth-buttons{
+    display:flex;
+    gap:15px;
+}
+
+.login-btn-nav{
+    text-decoration:none;
+    color:#00e5ff;
+    border:2px solid #00e5ff;
+    padding:10px 20px;
+    border-radius:50px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.login-btn-nav:hover{
+    background:#00e5ff;
+    color:#071120;
+}
+
+.signup-btn-nav{
+    text-decoration:none;
+    background:#00e5ff;
+    color:#071120;
+    padding:10px 20px;
+    border-radius:50px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.signup-btn-nav:hover{
+    transform:translateY(-3px);
+    box-shadow:0 5px 15px rgba(0,229,255,.3);
 }

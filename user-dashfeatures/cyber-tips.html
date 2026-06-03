@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyber Safety Tips | TechGuard Africa</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#071120;
+    color:white;
+    line-height:1.7;
+    padding-left: 20px;
+    margin-left: 250px;
+
+}
+
+
+
+/* SIDEBAR */
+
+.sidebar{
+    width:260px;
+    background:#0c182b;
+    padding:30px 20px;
+    position:fixed;
+    top:0;
+    left:0;
+    height:100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    border-right:1px solid rgba(255,255,255,0.08);
+}
+.sidebar::-webkit-scrollbar{
+    width: 0px;
+    background: transparent;
+}
+
+
+.logo{
+    margin-bottom:40px;
+    text-align:center;
+}
+
+.logo h1{
+    color:#00e5ff;
+    font-size:28px;
+}
+
+.logo p{
+    color:#aaa;
+    font-size:13px;
+    margin-top:5px;
+}
+
+.menu{
+    list-style:none;
+}
+
+.menu li{
+    margin-bottom:15px;
+}
+
+.menu a{
+    display:block;
+    padding:14px 18px;
+    border-radius:12px;
+    text-decoration:none;
+    color:#ddd;
+    transition:0.3s;
+    background:#132238;
+}
+
+.menu a:hover{
+    background:#00e5ff;
+    color:#071120;
+    transform:translateX(5px);
+}
+
+
+/* HEADER */
+
+/* header{
+    background:#081523;
+    padding:20px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid rgba(255,255,255,.08);
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:700;
+    color:#00e5ff;
+}
+
+.back-btn{
+    text-decoration:none;
+    background:#00e5ff;
+    color:#071120;
+    padding:10px 20px;
+    border-radius:50px;
+    font-weight:600;
+} */
+
+/* TOP BAR */
+
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:20px;
+    margin-bottom:40px;
+    
+}
+
+.welcome h2{
+    font-size:32px;
+    margin-bottom:10px;
+}
+
+.welcome span{
+    color:#00e5ff;
+}
+
+.welcome p{
+    color:#bbb;
+}
+
+.profile-box{
+    background:#132238;
+    padding:12px 20px;
+    border-radius:50px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.profile-circle{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    background:#00e5ff;
+    color:#071120;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-weight:700;
+}
+
+
+/* HERO */
+
+.hero{
+    text-align:center;
+    padding:90px 20px;
+    background:
+    linear-gradient(rgba(0,0,0,.75), rgba(0,0,0,.75)),
+    url('https://images.unsplash.com/photo-1563986768609-322da13575f3?q=80&w=1200&auto=format&fit=crop')
+    center/cover;
+}
+
+.hero h1{
+    font-size:55px;
+    color:#00e5ff;
+    margin-bottom:20px;
+}
+
+.hero p{
+    max-width:800px;
+    margin:auto;
+    color:#ddd;
+    font-size:18px;
+}
+
+/* SECTION */
+
+.section{
+    padding:80px 8%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.section-title h2{
+    font-size:40px;
+    color:#00e5ff;
+    margin-bottom:10px;
+}
+
+.section-title p{
+    color:#bbb;
+}
+
+/* TIPS GRID */
+
+.tips-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.tip-card{
+    background:#0f1f35;
+    padding:30px;
+    border-radius:20px;
+    border:1px solid rgba(255,255,255,.08);
+    transition:.3s;
+}
+
+.tip-card:hover{
+    transform:translateY(-8px);
+    border-color:#00e5ff;
+}
+
+.tip-card h3{
+    color:#00e5ff;
+    margin-bottom:15px;
+}
+
+.tip-card p{
+    color:#ccc;
+}
+
+/* CYBER CHECKLIST */
+
+.checklist{
+    max-width:900px;
+    margin:auto;
+}
+
+.check-item{
+    background:#132238;
+    padding:20px;
+    margin-bottom:15px;
+    border-left:5px solid #00e5ff;
+    border-radius:10px;
+}
+
+/* ALERT */
+
+.alert-box{
+    background:linear-gradient(135deg,#00e5ff,#1e88e5);
+    color:#071120;
+    padding:40px;
+    border-radius:20px;
+    text-align:center;
+}
+
+.alert-box h2{
+    margin-bottom:15px;
+    font-size:30px;
+}
+
+/* FOOTER */
+
+footer{
+    text-align:center;
+    padding:25px;
+    background:#081523;
+    color:#aaa;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+    header{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    .hero h1{
+        font-size:38px;
+    }
+
+    .section-title h2{
+        font-size:30px;
+    }
+
+}
+
+</style>
+</head>
+<body>
+
+    <!-- SIDEBAR -->
+
+<div class="sidebar">
+
+    <div class="logo">
+        <h1>TechShield Igala</h1>
+        <p>Cyber Awareness Platform</p>
+    </div>
+
+    <ul class="menu">
+        <li><a href="user-dashboard.html">Dashboard</a></li>
+        <li><a href="fraud-awareness.html">Fraud Awareness</a></li>
+        <li><a href="scam-checker.html">Scam Checker</a></li>
+        <li><a href="cyber-tips.html">Cyber Tips</a></li>
+        <li><a href="learning-hub.html">Learning Hub</a></li>
+        <li><a href="quiz.html">Quiz</a></li>
+        <li><a href="resources.html">Resources</a></li>
+        <li><a href="notifications.html">Notifications</a></li>
+        <li><a href="report-scam.html">Report Scam</a></li>
+         <li><a href="user-profile.html">User Profile</a></li>
+        <li><a href="settings.html">Settings</a></li>
+        <li><a href="#">Logout</a></li>
+    </ul>
+
+</div>
+
+
+<!-- HEADER -->
+
+<!-- <header>
+
+    <div class="logo">
+        TechShield Igala
+    </div>
+
+    <a href="user-dashboard.html" class="back-btn">
+        Dashboard
+    </a> -->
+
+    <!-- TOPBAR -->
+
+    <div class="topbar">
+
+        <div class="welcome">
+            <h2>Welcome Back, <span>Michael</span></h2>
+            <p>
+                Continue building digital awareness and staying protected online.
+            </p>
+        </div>
+
+        <div class="profile-box">
+
+            <div class="profile-circle">
+                M
+            </div>
+
+            <div>
+                <h4>Michael J.</h4>
+                <small style="color:#aaa;">User Account</small>
+            </div>
+
+        </div>
+
+    </div>
+
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <h1>Cyber Safety Tips</h1>
+
+    <p>
+        Protect yourself, your family, and your organization from
+        cyber threats by following proven cybersecurity practices
+        and digital safety habits.
+    </p>
+
+</section>
+
+<!-- TOP TIPS -->
+
+<section class="section">
+
+    <div class="section-title">
+        <h2>Essential Cybersecurity Tips</h2>
+        <p>Simple actions that significantly reduce cyber risks.</p>
+    </div>
+
+    <div class="tips-grid">
+
+        <div class="tip-card">
+            <h3>🔐 Use Strong Passwords</h3>
+            <p>
+                Create unique passwords with a mix of letters,
+                numbers, and symbols for every account.
+            </p>
+        </div>
+
+        <div class="tip-card">
+            <h3>🛡 Enable Two-Factor Authentication</h3>
+            <p>
+                Add an extra layer of security by requiring a
+                second verification step during login.
+            </p>
+        </div>
+
+        <div class="tip-card">
+            <h3>📧 Beware of Phishing Emails</h3>
+            <p>
+                Do not click suspicious links or download
+                attachments from unknown senders.
+            </p>
+        </div>
+
+        <div class="tip-card">
+            <h3>📱 Secure Social Media Accounts</h3>
+            <p>
+                Review privacy settings and monitor account
+                activity regularly.
+            </p>
+        </div>
+
+        <div class="tip-card">
+            <h3>💻 Update Software Frequently</h3>
+            <p>
+                Install updates promptly to patch security
+                vulnerabilities.
+            </p>
+        </div>
+
+        <div class="tip-card">
+            <h3>🌐 Verify Websites</h3>
+            <p>
+                Check URLs carefully and ensure websites use
+                secure HTTPS connections.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CHECKLIST -->
+
+<section class="section">
+
+    <div class="section-title">
+        <h2>Daily Cyber Safety Checklist</h2>
+        <p>Follow these habits to stay protected online.</p>
+    </div>
+
+    <div class="checklist">
+
+        <div class="check-item">
+            ✅ Never share your passwords, OTPs, or banking PINs.
+        </div>
+
+        <div class="check-item">
+            ✅ Verify links before clicking on them.
+        </div>
+
+        <div class="check-item">
+            ✅ Log out of accounts on public devices.
+        </div>
+
+        <div class="check-item">
+            ✅ Avoid connecting to unsecured public Wi-Fi networks.
+        </div>
+
+        <div class="check-item">
+            ✅ Back up important files regularly.
+        </div>
+
+        <div class="check-item">
+            ✅ Review account activity for unusual logins.
+        </div>
+
+        <div class="check-item">
+            ✅ Install antivirus and security updates.
+        </div>
+
+        <div class="check-item">
+            ✅ Report suspicious messages immediately.
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ALERT -->
+
+<section class="section">
+
+    <div class="alert-box">
+
+        <h2>⚠ Cybersecurity Reminder</h2>
+
+        <p>
+            Cybercriminals often rely on human mistakes rather than
+            technical weaknesses. Staying informed, alert, and cautious
+            is your strongest defense against cyber threats.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    © 2026 TechShield Igala | Digital Safety • Fraud Awareness • Cyber Resilience
+</footer>
+
+</body>
+</html>

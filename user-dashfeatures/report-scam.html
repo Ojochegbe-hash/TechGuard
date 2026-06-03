@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Report a Scam | TechShield Igala</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#071120;
+    color:white;
+    line-height:1.7;
+    margin-left: 250px;
+    padding: 20px
+}
+
+
+/* SIDEBAR */
+
+.sidebar{
+    width:260px;
+    background:#0c182b;
+    padding:30px 20px;
+    position:fixed;
+    top:0;
+    left:0;
+    height:100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    border-right:1px solid rgba(255,255,255,0.08);
+}
+.sidebar::-webkit-scrollbar{
+    width: 0px;
+    background: transparent;
+}
+
+
+.logo{
+    margin-bottom:40px;
+    text-align:center;
+}
+
+.logo h1{
+    color:#00e5ff;
+    font-size:28px;
+}
+
+.logo p{
+    color:#aaa;
+    font-size:13px;
+    margin-top:5px;
+}
+
+.menu{
+    list-style:none;
+}
+
+.menu li{
+    margin-bottom:15px;
+}
+
+.menu a{
+    display:block;
+    padding:14px 18px;
+    border-radius:12px;
+    text-decoration:none;
+    color:#ddd;
+    transition:0.3s;
+    background:#132238;
+}
+
+.menu a:hover{
+    background:#00e5ff;
+    color:#071120;
+    transform:translateX(5px);
+}
+
+
+
+/* HEADER */
+
+/* header{
+    background:#081523;
+    padding:20px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.logo{
+    font-size:28px;
+    font-weight:700;
+    color:#00e5ff;
+}
+
+.dashboard-btn{
+    text-decoration:none;
+    background:#00e5ff;
+    color:#071120;
+    padding:12px 22px;
+    border-radius:50px;
+    font-weight:600;
+} */
+
+/* TOP BAR */
+
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:20px;
+    margin-bottom:40px;
+    
+}
+
+.welcome h2{
+    font-size:32px;
+    margin-bottom:10px;
+}
+
+.welcome span{
+    color:#00e5ff;
+}
+
+.welcome p{
+    color:#bbb;
+}
+
+.profile-box{
+    background:#132238;
+    padding:12px 20px;
+    border-radius:50px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.profile-circle{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    background:#00e5ff;
+    color:#071120;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-weight:700;
+}
+
+
+/* HERO */
+
+.hero{
+    text-align:center;
+    padding:80px 20px;
+    background:
+    linear-gradient(rgba(0,0,0,.75), rgba(0,0,0,.75)),
+    url('https://images.unsplash.com/photo-1563986768609-322da13575f3?q=80&w=1200&auto=format&fit=crop')
+    center/cover;
+    
+}
+
+.hero h1{
+    font-size:55px;
+    color:#00e5ff;
+    margin-bottom:15px;
+}
+
+.hero p{
+    max-width:800px;
+    margin:auto;
+    color:#ddd;
+}
+
+/* CONTAINER */
+
+.container{
+    max-width:1100px;
+    margin:auto;
+    padding:60px 20px;
+}
+
+/* FORM */
+
+.report-form{
+    background:#0f1f35;
+    padding:40px;
+    border-radius:20px;
+    border:1px solid rgba(255,255,255,.08);
+}
+
+.report-form h2{
+    color:#00e5ff;
+    margin-bottom:25px;
+}
+
+.form-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+    margin-bottom:20px;
+}
+
+.form-group{
+    margin-bottom:20px;
+}
+
+label{
+    display:block;
+    margin-bottom:8px;
+    color:#ddd;
+}
+
+input,
+select,
+textarea{
+    width:100%;
+    padding:15px;
+    border:none;
+    outline:none;
+    border-radius:12px;
+    background:#132238;
+    color:white;
+    font-size:15px;
+}
+
+textarea{
+    resize:none;
+    min-height:150px;
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+    border:1px solid #00e5ff;
+}
+
+.submit-btn{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:50px;
+    background:#00e5ff;
+    color:#071120;
+    font-size:16px;
+    font-weight:700;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.submit-btn:hover{
+    transform:translateY(-3px);
+}
+
+/* INFO SECTION */
+
+.info-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:20px;
+    margin-top:50px;
+}
+
+.info-card{
+    background:#0f1f35;
+    padding:25px;
+    border-radius:20px;
+    border-left:4px solid #00e5ff;
+}
+
+.info-card h3{
+    color:#00e5ff;
+    margin-bottom:10px;
+}
+
+/* ALERT */
+
+.alert-box{
+    margin-top:50px;
+    background:linear-gradient(135deg,#00e5ff,#1e88e5);
+    color:#071120;
+    padding:35px;
+    border-radius:20px;
+    text-align:center;
+}
+
+.alert-box h2{
+    margin-bottom:15px;
+}
+
+/* FOOTER */
+
+footer{
+    background:#081523;
+    text-align:center;
+    padding:25px;
+    color:#aaa;
+    margin-top:60px;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+    header{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    .hero h1{
+        font-size:38px;
+    }
+
+    .form-row{
+        grid-template-columns:1fr;
+    }
+
+    .report-form{
+        padding:25px;
+    }
+
+}
+
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+    <div class="logo">
+        <h1>TechShield Igala</h1>
+        <p>Cyber Awareness Platform</p>
+    </div>
+
+    <ul class="menu">
+        <li><a href="user-dashboard.html">Dashboard</a></li>
+        <li><a href="fraud-awareness.html">Fraud Awareness</a></li>
+        <li><a href="scam-checker.html">Scam Checker</a></li>
+        <li><a href="cyber-tips.html">Cyber Tips</a></li>
+        <li><a href="learning-hub.html">Learning Hub</a></li>
+        <li><a href="quiz.html">Quiz</a></li>
+        <li><a href="resources.html">Resources</a></li>
+        <li><a href="notifications.html">Notifications</a></li>
+        <li><a href="report-scam.html">Report Scam</a></li>
+         <li><a href="user-profile.html">User Profile</a></li>
+        <li><a href="settings.html">Settings</a></li>
+        <li><a href="#">Logout</a></li>
+    </ul>
+
+</div>
+
+
+
+
+
+<!-- HEADER -->
+
+<!-- <header>
+
+    <div class="logo">
+        TechShield Igala
+    </div>
+
+    <a href="user-dashboard.html" class="dashboard-btn">
+        Dashboard
+    </a> -->
+
+    <!-- TOPBAR -->
+
+    <div class="topbar">
+
+        <div class="welcome">
+            <h2>Welcome Back, <span>Michael</span></h2>
+            <p>
+                Continue building digital awareness and staying protected online.
+            </p>
+        </div>
+
+        <div class="profile-box">
+
+            <div class="profile-circle">
+                M
+            </div>
+
+            <div>
+                <h4>Michael J.</h4>
+                <small style="color:#aaa;">User Account</small>
+            </div>
+
+        </div>
+
+    </div>
+
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <h1>Report a Scam</h1>
+
+    <p>
+        Help protect yourself and others by reporting suspicious
+        activities, scam messages, fake websites, fraudulent job offers,
+        phishing attempts, and cybercrime incidents.
+    </p>
+
+</section>
+
+<!-- MAIN CONTENT -->
+
+<div class="container">
+
+    <div class="report-form">
+
+        <h2>Scam Incident Report Form</h2>
+
+        <form>
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" placeholder="Enter your name">
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" placeholder="Enter your email">
+                </div>
+
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" placeholder="Enter phone number">
+                </div>
+
+                <div class="form-group">
+                    <label>Scam Category</label>
+                    <select>
+                        <option>Select Scam Type</option>
+                        <option>Phishing Scam</option>
+                        <option>Investment Scam</option>
+                        <option>Job Scam</option>
+                        <option>Romance Scam</option>
+                        <option>Banking Fraud</option>
+                        <option>Social Media Scam</option>
+                        <option>Identity Theft</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="form-group">
+                <label>Date of Incident</label>
+                <input type="date">
+            </div>
+
+            <div class="form-group">
+                <label>Website, Email, Phone Number or Link Involved</label>
+                <input type="text" placeholder="Enter website, email, phone number or URL">
+            </div>
+
+            <div class="form-group">
+                <label>Detailed Description of Incident</label>
+                <textarea placeholder="Describe what happened, how the scam occurred, and any relevant information..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Upload Evidence (Screenshot, Document, Image)</label>
+                <input type="file">
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Submit Report
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- INFORMATION -->
+
+    <div class="info-grid">
+
+        <div class="info-card">
+            <h3>🛡 Why Report?</h3>
+            <p>
+                Reporting scams helps create awareness and protects
+                others from becoming victims.
+            </p>
+        </div>
+
+        <div class="info-card">
+            <h3>🔍 Investigation Support</h3>
+            <p>
+                Scam reports can provide valuable information for
+                awareness campaigns and fraud prevention efforts.
+            </p>
+        </div>
+
+        <div class="info-card">
+            <h3>📢 Community Protection</h3>
+            <p>
+                Shared experiences help communities recognize
+                emerging scam tactics and threats.
+            </p>
+        </div>
+
+    </div>
+
+    <!-- ALERT -->
+
+    <div class="alert-box">
+
+        <h2>⚠ Important Notice</h2>
+
+        <p>
+            Do not share passwords, banking PINs, OTPs, or highly
+            sensitive financial information when submitting reports.
+            Only provide details necessary to describe the incident.
+        </p>
+
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+    © 2026 TechShield Igala | Report • Educate • Protect
+</footer>
+
+</body>
+</html>

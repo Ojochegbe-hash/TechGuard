@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>User Login | TechGuard Africa</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:
+    linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)),
+    url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop')
+    center/cover;
+    padding:20px;
+}
+
+.login-container{
+    width:100%;
+    max-width:420px;
+    background:rgba(10,20,35,0.9);
+    backdrop-filter:blur(10px);
+    padding:45px;
+    border-radius:25px;
+    border:1px solid rgba(255,255,255,0.1);
+    box-shadow:0 0 30px rgba(0,229,255,0.15);
+}
+
+.logo{
+    text-align:center;
+    margin-bottom:10px;
+}
+
+.logo h1{
+    color:#00e5ff;
+    font-size:32px;
+    font-weight:700;
+}
+
+.logo p{
+    color:#bbb;
+    font-size:14px;
+    margin-top:5px;
+}
+
+.form-title{
+    text-align:center;
+    margin:30px 0;
+}
+
+.form-title h2{
+    color:white;
+    font-size:28px;
+    margin-bottom:10px;
+}
+
+.form-title p{
+    color:#aaa;
+    font-size:15px;
+}
+
+.input-group{
+    margin-bottom:22px;
+}
+
+.input-group label{
+    display:block;
+    color:#ddd;
+    margin-bottom:8px;
+    font-size:14px;
+}
+
+.input-group input{
+    width:100%;
+    padding:15px;
+    border:none;
+    outline:none;
+    border-radius:12px;
+    background:#132238;
+    color:white;
+    font-size:15px;
+    transition:0.3s;
+}
+
+.input-group input:focus{
+    border:1px solid #00e5ff;
+    box-shadow:0 0 10px rgba(0,229,255,0.3);
+}
+
+.options{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+.remember{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    color:#ccc;
+    font-size:14px;
+}
+
+.forgot-password a{
+    text-decoration:none;
+    color:#00e5ff;
+    font-size:14px;
+}
+
+.login-btn{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:50px;
+    background:#00e5ff;
+    color:#071120;
+    font-size:16px;
+    font-weight:700;
+    cursor:pointer;
+    transition:0.4s;
+}
+
+.login-btn:hover{
+    transform:translateY(-4px);
+    box-shadow:0 10px 20px rgba(0,229,255,0.3);
+}
+
+.register-link{
+    text-align:center;
+    margin-top:25px;
+    color:#bbb;
+    font-size:14px;
+}
+
+.register-link a{
+    color:#00e5ff;
+    text-decoration:none;
+    font-weight:600;
+}
+
+.security-note{
+    margin-top:30px;
+    background:#132238;
+    padding:15px;
+    border-radius:12px;
+    border-left:4px solid #00e5ff;
+}
+
+.security-note p{
+    color:#ccc;
+    font-size:13px;
+    line-height:1.6;
+}
+
+@media(max-width:500px){
+
+    .login-container{
+        padding:30px;
+    }
+
+    .logo h1{
+        font-size:26px;
+    }
+
+    .form-title h2{
+        font-size:24px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <div class="logo">
+        <h1>TechShield Igala</h1>
+        <p>Digital Awareness & Fraud Resilience Platform</p>
+    </div>
+
+    <div class="form-title">
+        <h2>User Login</h2>
+        <p>Access your awareness dashboard securely</p>
+    </div>
+
+    <form>
+
+        <div class="input-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="Enter your email">
+        </div>
+
+        <div class="input-group">
+            <label>Password</label>
+            <input type="password" placeholder="Enter your password">
+        </div>
+
+        <div class="options">
+
+            <div class="remember">
+                <input type="checkbox">
+                <span>Remember Me</span>
+            </div>
+
+            <div class="forgot-password">
+                <a href="#">Forgot Password?</a>
+            </div>
+
+        </div>
+
+        <button class="login-btn" type="submit" formaction="user-dashfeatures/user-dashboard.html">
+            Login
+        </button>
+
+    </form>
+
+    <div class="register-link">
+        Don't have an account?
+        <a href="register.html">Create Account</a>
+    </div>
+
+    <div class="security-note">
+        <p>
+            Stay protected online. Never share your password,
+            OTP, or personal banking details with anyone.
+        </p>
+    </div>
+
+</div>
+
+</body>
+</html>

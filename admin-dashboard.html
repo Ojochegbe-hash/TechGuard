@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard | TechGuard Africa</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#071120;
+    color:white;
+    display:flex;
+    min-height:100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+    width:270px;
+    background:#081523;
+    height:100vh;
+    position:fixed;
+    left:0;
+    top:0;
+    padding:30px 20px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    border-right:1px solid rgba(255,255,255,0.08);
+}
+.sidebar::-webkit-scrollbar{
+    width: 0px;
+    background: transparent;
+}
+
+
+.logo{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.logo h1{
+    color:#00e5ff;
+    font-size:30px;
+}
+
+.logo p{
+    color:#999;
+    font-size:13px;
+    margin-top:5px;
+}
+
+.admin-badge{
+    width:85px;
+    height:85px;
+    margin:0 auto 20px;
+    background:#00e5ff;
+    color:#071120;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:36px;
+    font-weight:700;
+}
+
+.menu{
+    list-style:none;
+}
+
+.menu li{
+    margin-bottom:15px;
+}
+
+.menu a{
+    display:block;
+    padding:14px 18px;
+    border-radius:12px;
+    text-decoration:none;
+    color:#ddd;
+    background:#132238;
+    transition:0.3s;
+}
+
+.menu a:hover{
+    background:#00e5ff;
+    color:#071120;
+    transform:translateX(5px);
+}
+
+/* MAIN CONTENT */
+
+.main{
+    margin-left:270px;
+    width:100%;
+    padding:30px;
+}
+
+/* TOP BAR */
+
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:20px;
+    margin-bottom:40px;
+}
+
+.topbar h2{
+    font-size:32px;
+}
+
+.topbar span{
+    color:#00e5ff;
+}
+
+.topbar p{
+    color:#bbb;
+    margin-top:10px;
+}
+
+.admin-profile{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    background:#132238;
+    padding:12px 20px;
+    border-radius:50px;
+}
+
+.admin-avatar{
+    width:50px;
+    height:50px;
+    border-radius:50%;
+    background:#00e5ff;
+    color:#071120;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-weight:700;
+    font-size:20px;
+}
+
+/* DASHBOARD CARDS */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:25px;
+    margin-bottom:40px;
+}
+
+.card{
+    background:#0f1f35;
+    padding:30px;
+    border-radius:20px;
+    border:1px solid rgba(255,255,255,0.05);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    border-color:#00e5ff;
+}
+
+.card h3{
+    font-size:42px;
+    color:#00e5ff;
+    margin-bottom:10px;
+}
+
+.card p{
+    color:#ccc;
+}
+
+/* ALERT BOX */
+
+.alert{
+    background:linear-gradient(135deg,#00e5ff,#1e88e5);
+    padding:30px;
+    border-radius:20px;
+    color:#071120;
+    margin-bottom:40px;
+}
+
+.alert h2{
+    margin-bottom:15px;
+    font-size:28px;
+}
+
+.alert p{
+    line-height:1.7;
+    font-weight:500;
+}
+
+/* MANAGEMENT PANELS */
+
+.section-title{
+    margin-bottom:20px;
+}
+
+.section-title h2{
+    color:#00e5ff;
+    font-size:28px;
+}
+
+.management-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+    margin-bottom:40px;
+}
+
+.panel{
+    background:#0f1f35;
+    padding:30px;
+    border-radius:20px;
+}
+
+.panel h3{
+    color:#00e5ff;
+    margin-bottom:15px;
+}
+
+.panel p{
+    color:#ccc;
+    line-height:1.7;
+    margin-bottom:20px;
+}
+
+.panel button{
+    padding:12px 22px;
+    border:none;
+    border-radius:50px;
+    background:#00e5ff;
+    color:#071120;
+    font-weight:700;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.panel button:hover{
+    transform:translateY(-4px);
+}
+
+/* RECENT REPORTS */
+
+.reports{
+    background:#0f1f35;
+    padding:30px;
+    border-radius:20px;
+}
+
+.report-item{
+    padding:18px 0;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.report-item:last-child{
+    border-bottom:none;
+}
+
+.report-item h4{
+    color:#00e5ff;
+    margin-bottom:6px;
+}
+
+.report-item p{
+    color:#ccc;
+    font-size:14px;
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+    body{
+        flex-direction:column;
+    }
+
+    .sidebar{
+        width:100%;
+        position:relative;
+        height:auto;
+    }
+
+    .main{
+        margin-left:0;
+    }
+
+}
+
+@media(max-width:600px){
+
+    .topbar h2{
+        font-size:24px;
+    }
+
+    .topbar{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+    <div class="admin-badge">
+        A
+    </div>
+
+    <div class="logo">
+        <h1>TechShield Igala</h1>
+        <p>Admin Control Center</p>
+    </div>
+
+    <ul class="menu">
+        <li><a href="#">Dashboard</a></li>
+        <li><a href="admin-dashfeatures/manage-users.html">Manage Users</a></li>
+        <li><a href="admin-dashfeatures/fraud-report.html">Fraud Reports</a></li>
+        <li><a href="admin-dashfeatures/awareness-post.html">Awareness Posts</a></li>
+        <li><a href="admin-dashfeatures/campaign-event.html">Campaign Events</a></li>
+        <li><a href="admin-dashfeatures/courses.html">Training Programs</a></li>
+        <li><a href="admin-dashfeatures/">Analytics</a></li>
+        <li><a href="admin-dashfeatures/notification.html">Notifications</a></li>
+        <li><a href="admin-dashfeatures/admin-profile.html">Admin Profile</a></li>
+        <li><a href="admin-dashfeatures/system-setting.html">Admin Settings</a></li>
+        <li><a href="#">Logout</a></li>
+    </ul>
+
+</div>
+
+<!-- MAIN CONTENT -->
+
+<div class="main">
+
+    <!-- TOPBAR -->
+
+    <div class="topbar">
+
+        <div>
+            <h2>Welcome Admin, <span>Michael</span></h2>
+
+            <p>
+                Monitor platform activities, fraud awareness campaigns,
+                and user engagement analytics.
+            </p>
+        </div>
+
+        <div class="admin-profile">
+
+            <div class="admin-avatar">
+                M
+            </div>
+
+            <div>
+                <h4>Michael J.</h4>
+                <small style="color:#aaa;">Super Administrator</small>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- STATISTICS -->
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>1,250</h3>
+            <p>Registered Users</p>
+        </div>
+
+        <div class="card">
+            <h3>320</h3>
+            <p>Fraud Reports Submitted</p>
+        </div>
+
+        <div class="card">
+            <h3>45</h3>
+            <p>Awareness Campaigns</p>
+        </div>
+
+        <div class="card">
+            <h3>92%</h3>
+            <p>Platform Engagement Rate</p>
+        </div>
+
+    </div>
+
+    <!-- ALERT -->
+
+    <div class="alert">
+
+        <h2>Admin Security Alert</h2>
+
+        <p>
+            Multiple phishing campaign attempts were detected this week.
+            Ensure awareness posts and security notifications are updated regularly.
+        </p>
+
+    </div>
+
+    <!-- MANAGEMENT -->
+
+    <div class="section-title">
+        <h2>Management Panels</h2>
+    </div>
+
+    <div class="management-grid">
+
+        <div class="panel">
+            <h3>User Management</h3>
+
+            <p>
+                Manage user accounts, monitor engagement,
+                and oversee awareness participation.
+            </p>
+
+            <button>Manage Users</button>
+        </div>
+
+        <div class="panel">
+            <h3>Fraud Reports</h3>
+
+            <p>
+                Review submitted scam reports and monitor
+                suspicious online activities.
+            </p>
+
+            <button>View Reports</button>
+        </div>
+
+        <div class="panel">
+            <h3>Awareness Campaigns</h3>
+
+            <p>
+                Create cybersecurity awareness campaigns,
+                seminars, and educational outreach programs.
+            </p>
+
+            <button>Create Campaign</button>
+        </div>
+
+        <div class="panel">
+            <h3>Training Programs</h3>
+
+            <p>
+                Upload educational materials and manage
+                digital skills training activities.
+            </p>
+
+            <button>Manage Programs</button>
+        </div>
+
+    </div>
+
+    <!-- RECENT REPORTS -->
+
+    <div class="section-title">
+        <h2>Recent Fraud Reports</h2>
+    </div>
+
+    <div class="reports">
+
+        <div class="report-item">
+            <h4>Fake Investment Website</h4>
+            <p>Reported by user concerning cryptocurrency scam activities.</p>
+        </div>
+
+        <div class="report-item">
+            <h4>Social Media Account Hack</h4>
+            <p>Unauthorized login attempt detected on user account.</p>
+        </div>
+
+        <div class="report-item">
+            <h4>Phishing Email Campaign</h4>
+            <p>Mass email scam impersonating financial institutions.</p>
+        </div>
+
+        <div class="report-item">
+            <h4>Fake Job Recruitment</h4>
+            <p>Scam employment offer demanding payment before interview.</p>
+        </div>
+
+    </div>
+<a href="index.html">← Back To Home page</a>
+</div>
+
+</body>
+</html>

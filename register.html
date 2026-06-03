@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Account | TechGuard Africa</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    background:
+    linear-gradient(rgba(0,0,0,.8), rgba(0,0,0,.8)),
+    url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop')
+    center/cover;
+}
+
+.register-container{
+    width:100%;
+    max-width:550px;
+    background:rgba(8,15,28,.95);
+    border:1px solid rgba(0,229,255,.15);
+    border-radius:25px;
+    padding:40px;
+    backdrop-filter:blur(12px);
+    box-shadow:0 0 30px rgba(0,229,255,.15);
+}
+
+.logo{
+    text-align:center;
+    margin-bottom:15px;
+}
+
+.logo h1{
+    color:#00e5ff;
+    font-size:32px;
+}
+
+.logo p{
+    color:#aaa;
+    margin-top:5px;
+    font-size:14px;
+}
+
+.form-title{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.form-title h2{
+    color:white;
+    margin-bottom:10px;
+}
+
+.form-title p{
+    color:#bbb;
+    font-size:14px;
+}
+
+.form-group{
+    margin-bottom:18px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:8px;
+    color:#ddd;
+    font-size:14px;
+}
+
+.form-group input,
+.form-group select{
+    width:100%;
+    padding:15px;
+    border:none;
+    outline:none;
+    border-radius:12px;
+    background:#132238;
+    color:white;
+    font-size:15px;
+}
+
+.form-group input:focus,
+.form-group select:focus{
+    border:1px solid #00e5ff;
+    box-shadow:0 0 10px rgba(0,229,255,.3);
+}
+
+.row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+.terms{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    margin:20px 0;
+    color:#ccc;
+    font-size:14px;
+    line-height:1.5;
+}
+
+.terms a{
+    color:#00e5ff;
+    text-decoration:none;
+}
+
+.register-btn{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:50px;
+    background:#00e5ff;
+    color:#071120;
+    font-size:16px;
+    font-weight:700;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.register-btn:hover{
+    transform:translateY(-4px);
+    box-shadow:0 10px 20px rgba(0,229,255,.3);
+}
+
+.login-link{
+    text-align:center;
+    margin-top:25px;
+    color:#bbb;
+    font-size:14px;
+}
+
+.login-link a{
+    color:#00e5ff;
+    text-decoration:none;
+    font-weight:600;
+}
+
+.security-box{
+    margin-top:25px;
+    padding:15px;
+    border-radius:12px;
+    background:#132238;
+    border-left:4px solid #00e5ff;
+}
+
+.security-box p{
+    color:#ccc;
+    font-size:13px;
+    line-height:1.6;
+}
+
+@media(max-width:600px){
+
+    .register-container{
+        padding:30px;
+    }
+
+    .row{
+        grid-template-columns:1fr;
+    }
+
+    .logo h1{
+        font-size:28px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="register-container">
+
+    <div class="logo">
+        <h1>TechShield Igala</h1>
+        <p>Digital Awareness & Fraud Resilience Platform</p>
+    </div>
+
+    <div class="form-title">
+        <h2>Create Account</h2>
+        <p>Join our community and learn how to stay safe online.</p>
+    </div>
+
+    <form>
+
+        <div class="row">
+
+            <div class="form-group">
+                <label>First Name</label>
+                <input type="text" placeholder="Enter first name">
+            </div>
+
+            <div class="form-group">
+                <label>Last Name</label>
+                <input type="text" placeholder="Enter last name">
+            </div>
+
+        </div>
+
+        <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="Enter email address">
+        </div>
+
+        <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" placeholder="Enter phone number">
+        </div>
+
+        <div class="form-group">
+            <label>Gender</label>
+            <select>
+                <option>Select Gender</option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Prefer Not To Say</option>
+            </select>
+        </div>
+
+        <div class="row">
+
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" placeholder="Create password">
+            </div>
+
+            <div class="form-group">
+                <label>Confirm Password</label>
+                <input type="password" placeholder="Confirm password">
+            </div>
+
+        </div>
+
+        <div class="terms">
+            <input type="checkbox">
+            <span>
+                I agree to the
+                <a href="#">Terms & Conditions</a>
+                and
+                <a href="#">Privacy Policy</a>.
+            </span>
+        </div>
+
+        <button class="register-btn" type="submit" formaction="login.html">
+            Create Account
+        </button>
+
+    </form>
+
+    <div class="login-link">
+        Already have an account?
+        <a href="login.html">Login Here</a>
+    </div>
+
+    <div class="security-box">
+        <p>
+            TechShield Igala promotes ethical technology use,
+            cybersecurity awareness, and fraud prevention across all
+            levels of society.
+        </p>
+    </div>
+
+</div>
+
+</body>
+</html>

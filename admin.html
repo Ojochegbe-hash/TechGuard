@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Login | TechGuard Africa</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:
+    linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.85)),
+    url('https://images.unsplash.com/photo-1510511459019-5dda7724fd87?q=80&w=1200&auto=format&fit=crop')
+    center/cover;
+    padding:20px;
+}
+
+.admin-container{
+    width:100%;
+    max-width:450px;
+    background:rgba(8,15,28,0.95);
+    border:1px solid rgba(0,229,255,0.2);
+    border-radius:25px;
+    padding:45px;
+    backdrop-filter:blur(12px);
+    box-shadow:0 0 35px rgba(0,229,255,0.2);
+}
+
+.admin-badge{
+    width:90px;
+    height:90px;
+    margin:0 auto 20px;
+    border-radius:50%;
+    background:#00e5ff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:#071120;
+    font-size:40px;
+    font-weight:700;
+}
+
+.logo{
+    text-align:center;
+    margin-bottom:10px;
+}
+
+.logo h1{
+    color:#00e5ff;
+    font-size:30px;
+    margin-bottom:5px;
+}
+
+.logo p{
+    color:#aaa;
+    font-size:14px;
+}
+
+.heading{
+    text-align:center;
+    margin:30px 0;
+}
+
+.heading h2{
+    color:white;
+    font-size:30px;
+    margin-bottom:10px;
+}
+
+.heading p{
+    color:#bbb;
+    font-size:14px;
+}
+
+.input-box{
+    margin-bottom:22px;
+}
+
+.input-box label{
+    display:block;
+    color:#ddd;
+    margin-bottom:8px;
+    font-size:14px;
+}
+
+.input-box input{
+    width:100%;
+    padding:15px;
+    border:none;
+    outline:none;
+    border-radius:12px;
+    background:#132238;
+    color:white;
+    font-size:15px;
+    transition:0.3s;
+}
+
+.input-box input:focus{
+    border:1px solid #00e5ff;
+    box-shadow:0 0 10px rgba(0,229,255,0.4);
+}
+
+.admin-options{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+.remember-admin{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    color:#ccc;
+    font-size:14px;
+}
+
+.forgot a{
+    text-decoration:none;
+    color:#00e5ff;
+    font-size:14px;
+}
+
+.admin-btn{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:50px;
+    background:#00e5ff;
+    color:#071120;
+    font-size:16px;
+    font-weight:700;
+    cursor:pointer;
+    transition:0.4s;
+}
+
+.admin-btn:hover{
+    transform:translateY(-4px);
+    box-shadow:0 10px 25px rgba(0,229,255,0.35);
+}
+
+.security-panel{
+    margin-top:30px;
+    background:#132238;
+    border-left:4px solid #00e5ff;
+    padding:18px;
+    border-radius:12px;
+}
+
+.security-panel h3{
+    color:#00e5ff;
+    margin-bottom:10px;
+    font-size:16px;
+}
+
+.security-panel p{
+    color:#ccc;
+    font-size:13px;
+    line-height:1.7;
+}
+
+.back-home{
+    text-align:center;
+    margin-top:25px;
+}
+
+.back-home a{
+    color:#00e5ff;
+    text-decoration:none;
+    font-size:14px;
+}
+
+@media(max-width:500px){
+
+    .admin-container{
+        padding:30px;
+    }
+
+    .heading h2{
+        font-size:25px;
+    }
+
+    .logo h1{
+        font-size:26px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="admin-container">
+
+    <div class="admin-badge">
+        A
+    </div>
+
+    <div class="logo">
+        <h1>TechShield Igala</h1>
+        <p>Administrative Security Portal</p>
+    </div>
+
+    <div class="heading">
+        <h2>Admin Login</h2>
+        <p>Authorized personnel access only</p>
+    </div>
+
+    <form>
+
+        <div class="input-box">
+            <label>Admin Email</label>
+            <input type="email" placeholder="Enter admin email">
+        </div>
+
+        <div class="input-box">
+            <label>Password</label>
+            <input type="password" placeholder="Enter admin password">
+        </div>
+
+        <div class="input-box">
+            <label>Security Access Code</label>
+            <input type="password" placeholder="Enter security code">
+        </div>
+
+        <div class="admin-options">
+
+            <div class="remember-admin">
+                <input type="checkbox">
+                <span>Remember Device</span>
+            </div>
+
+            <div class="forgot">
+                <a href="#">Forgot Password?</a>
+            </div>
+
+        </div>
+
+        <button class="admin-btn" type="submit" formaction="admin-dashboard.html">
+            Login
+        </button>
+
+    </form>
+
+    <div class="security-panel">
+
+        <h3>Security Notice</h3>
+
+        <p>
+            This admin portal is protected for authorized administrators only.
+            Unauthorized access, misuse, or credential sharing is strictly prohibited.
+        </p>
+
+    </div>
+
+    <div class="back-home">
+        <a href="index.html">← Back To Home page</a>
+    </div>
+
+</div>
+
+</body>
+</html>
